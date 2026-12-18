@@ -1,0 +1,536 @@
+[
+ {
+  "doctype": "Workflow",
+  "name": "Sales Invoice Workflow",
+  "workflow_name": "Sales Invoice Workflow",
+  "document_type": "Sales Invoice",
+  "is_active": 1,
+  "override_status": 0,
+  "send_email_alert": 0,
+  "workflow_state_field": "workflow_state",
+  "states": [
+   {
+    "doctype": "Workflow Document State",
+    "name": "sfkhpo16he",
+    "state": "Draft",
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Proforma Invoice Creator",
+    "send_email": 1,
+    "idx": 1
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "0pqro7td9g",
+    "state": "Pending",
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Proforma Invoice Creator",
+    "send_email": 1,
+    "idx": 2
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "0pqmfcfmge",
+    "state": "Rejected",
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Administrator",
+    "send_email": 1,
+    "idx": 3
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "0pqe1e6o8a",
+    "state": "Reviewed",
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Administrator",
+    "send_email": 1,
+    "idx": 4
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "0pq86krl39",
+    "state": "Approved",
+    "doc_status": "1",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Administrator",
+    "send_email": 1,
+    "idx": 5
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "0pqspa5sa0",
+    "state": "Cancelled",
+    "doc_status": "2",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Administrator",
+    "send_email": 1,
+    "idx": 6
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "1rcmq6ojhi",
+    "state": "Rejected",
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Financial Manager",
+    "send_email": 1,
+    "idx": 7
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "1rcj6nprmq",
+    "state": "Reviewed",
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Financial Manager",
+    "send_email": 1,
+    "idx": 8
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "1rcci5fhr0",
+    "state": "Approved",
+    "doc_status": "1",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Financial Manager",
+    "send_email": 1,
+    "idx": 9
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "1rct6ft3kk",
+    "state": "Cancelled",
+    "doc_status": "2",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Financial Manager",
+    "send_email": 1,
+    "idx": 10
+   }
+  ],
+  "transitions": [
+   {
+    "doctype": "Workflow Transition",
+    "name": "sfk0lcp1qc",
+    "state": "Draft",
+    "action": "Send for Approval",
+    "next_state": "Pending",
+    "allowed": "Proforma Invoice Creator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "52ehaj6rhb",
+    "state": "Pending",
+    "action": "Approve",
+    "next_state": "Approved",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 2
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "52e3fuia5k",
+    "state": "Pending",
+    "action": "Review",
+    "next_state": "Reviewed",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 3
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "52en2bril0",
+    "state": "Pending",
+    "action": "Reject",
+    "next_state": "Rejected",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 4
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "79p37ujjcs",
+    "state": "Reviewed",
+    "action": "Reject",
+    "next_state": "Rejected",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 5
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "79pjlpb0cq",
+    "state": "Reviewed",
+    "action": "Approve",
+    "next_state": "Approved",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 6
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "79p5eknqar",
+    "state": "Reviewed",
+    "action": "Reject",
+    "next_state": "Rejected",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 7
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "52eac7qr54",
+    "state": "Pending",
+    "action": "Approve",
+    "next_state": "Approved",
+    "allowed": "Financial Manager",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 8
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "52ep7m8mem",
+    "state": "Pending",
+    "action": "Reject",
+    "next_state": "Rejected",
+    "allowed": "Financial Manager",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 9
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "52evcq7hqq",
+    "state": "Pending",
+    "action": "Review",
+    "next_state": "Reviewed",
+    "allowed": "Financial Manager",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 10
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "52eer5l2ph",
+    "state": "Reviewed",
+    "action": "Approve",
+    "next_state": "Approved",
+    "allowed": "Financial Manager",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 11
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "52e55ehg84",
+    "state": "Reviewed",
+    "action": "Reject",
+    "next_state": "Rejected",
+    "allowed": "Financial Manager",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 12
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "52equ32m2e",
+    "state": "Rejected",
+    "action": "Review",
+    "next_state": "Reviewed",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 13
+   }
+  ]
+ },
+ {
+  "doctype": "Workflow",
+  "name": "Proforma Workflow",
+  "workflow_name": "Proforma Workflow",
+  "document_type": "Sales Order",
+  "is_active": 1,
+  "override_status": 0,
+  "send_email_alert": 0,
+  "workflow_state_field": "workflow_state",
+  "states": [
+   {
+    "doctype": "Workflow Document State",
+    "name": "ects9ff01p",
+    "state": "Draft",
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Proforma Invoice Creator",
+    "send_email": 1,
+    "idx": 1
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "ectbhbsfoe",
+    "state": "Pending",
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Proforma Invoice Creator",
+    "send_email": 1,
+    "idx": 2
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "eu105mm69i",
+    "state": "Rejected",
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Administrator",
+    "send_email": 1,
+    "idx": 3
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "fg1lps052e",
+    "state": "Reviewed",
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Administrator",
+    "send_email": 1,
+    "idx": 4
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "fg1e8ofarr",
+    "state": "Approved",
+    "doc_status": "1",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Administrator",
+    "send_email": 1,
+    "idx": 5
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "fuviafe5r2",
+    "state": "Cancelled",
+    "doc_status": "2",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Administrator",
+    "send_email": 1,
+    "idx": 6
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "j2mimfmo9q",
+    "state": "Rejected",
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Financial Manager",
+    "send_email": 1,
+    "idx": 7
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "j2mdukjv9a",
+    "state": "Reviewed",
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Financial Manager",
+    "send_email": 1,
+    "idx": 8
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "j2m9svq6g4",
+    "state": "Approved",
+    "doc_status": "1",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Financial Manager",
+    "send_email": 1,
+    "idx": 9
+   },
+   {
+    "doctype": "Workflow Document State",
+    "name": "j2m3d4hrfk",
+    "state": "Cancelled",
+    "doc_status": "2",
+    "is_optional_state": 0,
+    "avoid_status_override": 0,
+    "allow_edit": "Financial Manager",
+    "send_email": 1,
+    "idx": 10
+   }
+  ],
+  "transitions": [
+   {
+    "doctype": "Workflow Transition",
+    "name": "ect7nc8p24",
+    "state": "Draft",
+    "action": "Send for Approval",
+    "next_state": "Pending",
+    "allowed": "Proforma Invoice Creator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "k6ets2im7p",
+    "state": "Pending",
+    "action": "Approve",
+    "next_state": "Approved",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 2
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "k6ea6cgprs",
+    "state": "Pending",
+    "action": "Review",
+    "next_state": "Reviewed",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 3
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "o5pqojp9m8",
+    "state": "Pending",
+    "action": "Reject",
+    "next_state": "Rejected",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 4
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "oopnluhq4n",
+    "state": "Reviewed",
+    "action": "Reject",
+    "next_state": "Rejected",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 5
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "p9ta592i0s",
+    "state": "Reviewed",
+    "action": "Approve",
+    "next_state": "Approved",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 6
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "q6ctbvp459",
+    "state": "Reviewed",
+    "action": "Reject",
+    "next_state": "Rejected",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 7
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "qrtkkoa8bd",
+    "state": "Pending",
+    "action": "Approve",
+    "next_state": "Approved",
+    "allowed": "Financial Manager",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 8
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "sjb9efe08i",
+    "state": "Pending",
+    "action": "Reject",
+    "next_state": "Rejected",
+    "allowed": "Financial Manager",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 9
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "0133e2su4a",
+    "state": "Pending",
+    "action": "Review",
+    "next_state": "Reviewed",
+    "allowed": "Financial Manager",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 10
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "5ii91ucorj",
+    "state": "Reviewed",
+    "action": "Approve",
+    "next_state": "Approved",
+    "allowed": "Financial Manager",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 11
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "5iim7ck7ub",
+    "state": "Reviewed",
+    "action": "Reject",
+    "next_state": "Rejected",
+    "allowed": "Financial Manager",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 12
+   },
+   {
+    "doctype": "Workflow Transition",
+    "name": "5ii56l7n1u",
+    "state": "Rejected",
+    "action": "Review",
+    "next_state": "Approved",
+    "allowed": "Administrator",
+    "allow_self_approval": 1,
+    "send_email_to_creator": 0,
+    "idx": 13
+   }
+  ]
+ }
+]

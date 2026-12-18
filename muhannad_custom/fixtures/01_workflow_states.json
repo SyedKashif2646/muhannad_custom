@@ -1,0 +1,44 @@
+[
+ {
+  "doctype": "Workflow State",
+  "name": "Pending",
+  "workflow_state_name": "Pending",
+  "style": "",
+  "icon": "question-sign"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Approved",
+  "workflow_state_name": "Approved",
+  "style": "Success",
+  "icon": "ok-sign"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Rejected",
+  "workflow_state_name": "Rejected",
+  "style": "Danger",
+  "icon": "remove"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Draft",
+  "workflow_state_name": "Draft",
+  "style": "",
+  "icon": ""
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Reviewed",
+  "workflow_state_name": "Reviewed",
+  "style": "",
+  "icon": ""
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Cancelled",
+  "workflow_state_name": "Cancelled",
+  "style": "",
+  "icon": ""
+ }
+]

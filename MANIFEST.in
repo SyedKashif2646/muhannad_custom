@@ -1,0 +1,5 @@
+include README.md
+include LICENSE
+recursive-include muhannad_custom *.json
+recursive-include muhannad_custom *.txt
+recursive-include docs *.md
