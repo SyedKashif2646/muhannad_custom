@@ -6,7 +6,7 @@ in ERPNext / Frappe / KSA Compliance core files.
 
 - **App name:** `muhannad_custom`
 - **Module:** `muhannad_custom`
-- **Version:** 1.1.0
+- **Version:** 1.1.1
 - **Built for:** Frappe 15.87.0 / ERPNext 15.85.1 / KSA Compliance 0.57.2
 - **License:** MIT
 
@@ -28,7 +28,7 @@ were modified.
 | Client Script | 1 | `muhannad_custom/fixtures/06_client_scripts.json` |
 | Translation | 1 | `muhannad_custom/fixtures/07_translations.json` |
 | Custom roles | 2 | `muhannad_custom/permissions.py` |
-| Custom DocPerm rows | 138 | `muhannad_custom/data/custom_docperms.json` (created by code) |
+| Custom DocPerm rows | 146 | `muhannad_custom/data/custom_docperms.json` (created by code) |
 | Document Naming Rules | 3 | `muhannad_custom/data/document_naming_rules.json` (synced by code, counters preserved) |
 
 All site-owned records that have a `module` field (Custom Fields,
@@ -76,7 +76,8 @@ Both are active approval workflows with states `Draft`, `Pending`, `Reviewed`,
 ### Roles & permissions
 
 - Roles created idempotently: `Proforma Invoice Creator`, `Financial Manager`
-- 138 `Custom DocPerm` rows across 23 core DocTypes, synced idempotently by
+- 146 `Custom DocPerm` rows across 25 core DocTypes, including Sales Invoice
+  and Sales Invoice Additional Fields permissions, synced idempotently by
   `muhannad_custom.permissions.sync_custom_docperms()`
 
 ### Translation
@@ -107,10 +108,11 @@ The following belong to other apps and are **intentionally not duplicated**:
 
 Other packages checked and intentionally not shipped:
 
-- **Server Scripts** — NOT included. The live site had 3 disabled malicious
-  Server Scripts (`wm_rce_esc` and two `../../zzrcet...` DocType Event scripts
-  containing command execution / crypto-miner payloads). They are a security
-  incident, not a customisation, and must never be installed by this app.
+- **Server Scripts** — NOT included. The source site contained 3 malicious
+  Server Script records with command-execution / crypto-miner payloads. They
+  are a security incident, not a customisation, and are never shipped by this
+  app. `muhannad_custom.security` deletes those known records automatically on
+  install / migrate if they are present in a restored database.
 - No custom notifications, email alerts, reports, dashboards, number cards,
   web forms, workspaces, custom DocTypes or custom HTML blocks were site-owned.
 - No API keys, secrets, passwords or live database dumps are stored in this
@@ -134,13 +136,14 @@ bench --site <site> clear-cache
 
 On install / every migrate the app:
 
-1. creates the two custom roles if missing;
-2. creates/updates the 6 site custom fields (tagged `module = muhannad_custom`);
-3. adds missing `Custom DocPerm` rows;
-4. syncs the 3 Document Naming Rules without resetting counters;
-5. imports the workflow, print format, property setter, client script and
+1. removes the known malicious legacy Server Script records if present;
+2. creates the two custom roles if missing;
+3. creates/updates the 6 site custom fields (tagged `module = muhannad_custom`);
+4. adds missing `Custom DocPerm` rows;
+5. syncs the 3 Document Naming Rules without resetting counters;
+6. imports the workflow, print format, property setter, client script and
    translation fixtures;
-6. keeps `module = muhannad_custom` on the records it owns.
+7. keeps `module = muhannad_custom` on the records it owns.
 
 ## Uninstall
 

@@ -88,14 +88,14 @@ Both workflows have `send_email_alert = 0`, `override_status = 0`,
 Roles created by `muhannad_custom.permissions.ensure_roles()`:
 `Proforma Invoice Creator`, `Financial Manager` (desk access enabled).
 
-138 `Custom DocPerm` rows across 23 DocTypes are stored in
+146 `Custom DocPerm` rows across 25 DocTypes are stored in
 `muhannad_custom/data/custom_docperms.json`:
 
 Account, Address, Bank, Batch, Company, Cost Center, Currency,
 Currency Exchange, Customer, Customer Group, Item, Item Group, Item Tax
-Template, Payment Term, Payment Terms Template, Project, Sales Order, Sales
-Person, Sales Taxes and Charges Template, Tax Category, Terms and Conditions,
-Territory, UOM.
+Template, Payment Term, Payment Terms Template, Project, Sales Invoice, Sales
+Invoice Additional Fields, Sales Order, Sales Person, Sales Taxes and Charges
+Template, Tax Category, Terms and Conditions, Territory, UOM.
 
 `Proforma Invoice Creator` has `read` + `export` on those DocTypes in the
 Custom DocPerm data; other existing roles have their site-specific permission
@@ -135,15 +135,11 @@ No custom or non-standard Report exists on the live site, so none is shipped.
 
 ### Malicious server scripts (do not install)
 
-The live site contained 3 disabled Server Scripts with command-execution and
-crypto-miner payloads:
-
-- `wm_rce_esc`
-- `../../zzrcetq40pygv/__init__`
-- `../../zzrcemh6ohx9g/__init__`
-
-These are not customisations and are not present anywhere in this repository.
-They should be removed from the live site after a proper security audit.
+The source database contained 3 malicious Server Script records with
+command-execution and crypto-miner payloads. They are not customisations and
+their code is not present anywhere in this repository.
+`muhannad_custom.security.remove_malicious_server_scripts()` deletes those
+known records on install / migrate if a restored database still contains them.
 
 ### Other apps' customisations
 
