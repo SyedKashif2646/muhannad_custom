@@ -5,8 +5,8 @@ Frappe/ERPNext custom app containing the site-level customisations found on
 in ERPNext / Frappe / KSA Compliance core files.
 
 - **App name:** `muhannad_custom`
-- **Module:** `Muhannad Custom`
-- **Version:** 1.0.0
+- **Module:** `muhannad_custom`
+- **Version:** 1.1.0
 - **Built for:** Frappe 15.87.0 / ERPNext 15.85.1 / KSA Compliance 0.57.2
 - **License:** MIT
 
@@ -29,6 +29,13 @@ were modified.
 | Translation | 1 | `muhannad_custom/fixtures/07_translations.json` |
 | Custom roles | 2 | `muhannad_custom/permissions.py` |
 | Custom DocPerm rows | 138 | `muhannad_custom/data/custom_docperms.json` (created by code) |
+| Document Naming Rules | 3 | `muhannad_custom/data/document_naming_rules.json` (synced by code, counters preserved) |
+
+All site-owned records that have a `module` field (Custom Fields,
+Property Setters, Print Formats, Client Script) are tagged with
+`module = muhannad_custom`. Reports were re-checked read-only: the live site
+has **0 custom Report records** (all 189 are standard Frappe/ERPNext/KSA
+reports), so there is no report fixture to ship.
 
 The `workflow_state` custom fields on Sales Invoice and Sales Order are
 auto-created by Frappe when the workflow fixtures are imported, so they are not
@@ -76,13 +83,21 @@ Both are active approval workflows with states `Draft`, `Pending`, `Reviewed`,
 
 - English: `Sales Order` → `Proforma Invoice`
 
+### Document Naming Rules (3)
+
+- Customer — prefix `.`, 6 digits
+- Sales Invoice — prefix `.`, 6 digits
+- Sales Order — prefix `.`, 6 digits
+
+Synced from code without resetting live counters on migrate.
+
 ---
 
 ## Ownership boundaries (important)
 
 The following belong to other apps and are **intentionally not duplicated**:
 
-- **KSA Compliance (`ksa_compliance`)** owns the ZATCA custom fields (38
+- **KSA Compliance (`ksa_compliance`)** owns the ZATCA custom fields (37 live
   fields) and 8 property setters on Address, Branch, Customer, Item Tax
   Template, Mode of Payment, Payment Entry, POS Invoice Item, Sales Invoice,
   Sales Invoice Item and Tax Category. Install `ksa_compliance` first on a
@@ -120,11 +135,12 @@ bench --site <site> clear-cache
 On install / every migrate the app:
 
 1. creates the two custom roles if missing;
-2. creates/updates the 6 site custom fields;
+2. creates/updates the 6 site custom fields (tagged `module = muhannad_custom`);
 3. adds missing `Custom DocPerm` rows;
-4. imports the workflow, print format, property setter, client script and
+4. syncs the 3 Document Naming Rules without resetting counters;
+5. imports the workflow, print format, property setter, client script and
    translation fixtures;
-5. keeps `module = Muhannad Custom` on the records it owns.
+6. keeps `module = muhannad_custom` on the records it owns.
 
 ## Uninstall
 

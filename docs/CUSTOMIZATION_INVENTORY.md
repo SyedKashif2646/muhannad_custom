@@ -105,7 +105,33 @@ variants preserved.
 
 - `en`: `Sales Order` → `Proforma Invoice`
 
-## 8. Explicitly excluded from this app
+## 8. Document Naming Rules (3)
+
+| Document Type | Name | Prefix | Digits |
+|---|---|---|---|
+| Customer | `ffsc9ehlof` | `.` | 6 |
+| Sales Invoice | `fu0bnc1gce` | `.` | 6 |
+| Sales Order | `gojuc1436n` | `.` | 6 |
+
+Synced from `muhannad_custom/data/document_naming_rules.json` by code.
+Existing counters are preserved on migrate. Document Naming Rule has no
+`module` field.
+
+## 9. Module tagging
+
+All shipped records that have a `module` field are tagged with
+`module = muhannad_custom` (Custom Fields, Property Setters, Print Formats,
+Client Script). DocTypes without a `module` field (Workflows, Workflow
+States/Actions, Translation, Roles, Custom DocPerm, Document Naming Rules)
+cannot carry one.
+
+## 10. Reports check
+
+Read-only re-check of all 189 `Report` records: every one has
+`is_standard = Yes` and belongs to Frappe/ERPNext/KSA Compliance core modules.
+No custom or non-standard Report exists on the live site, so none is shipped.
+
+## 11. Explicitly excluded from this app
 
 ### Malicious server scripts (do not install)
 
@@ -121,7 +147,7 @@ They should be removed from the live site after a proper security audit.
 
 ### Other apps' customisations
 
-- 38 ZATCA/KSA Compliance custom fields on core DocTypes
+- 37 ZATCA/KSA Compliance custom fields on core DocTypes
 - 8 KSA Compliance property setters
 - ERPNext/Frappe built-in custom field fixtures
 - KSA Compliance DocTypes, reports, print formats, HTML block and ZATCA

@@ -60,7 +60,7 @@ fixtures = [
     },
     {
         "dt": "Property Setter",
-        "filters": [["module", "=", "Muhannad Custom"]],
+        "filters": [["module", "=", "muhannad_custom"]],
     },
     {
         "dt": "Client Script",

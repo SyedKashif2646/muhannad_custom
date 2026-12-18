@@ -1,0 +1,29 @@
+[
+ {
+  "name": "ffsc9ehlof",
+  "document_type": "Customer",
+  "prefix": ".",
+  "prefix_digits": 6,
+  "disabled": 0,
+  "priority": 0,
+  "conditions": []
+ },
+ {
+  "name": "fu0bnc1gce",
+  "document_type": "Sales Invoice",
+  "prefix": ".",
+  "prefix_digits": 6,
+  "disabled": 0,
+  "priority": 0,
+  "conditions": []
+ },
+ {
+  "name": "gojuc1436n",
+  "document_type": "Sales Order",
+  "prefix": ".",
+  "prefix_digits": 6,
+  "disabled": 0,
+  "priority": 0,
+  "conditions": []
+ }
+]

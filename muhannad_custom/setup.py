@@ -8,9 +8,10 @@ import os
 import frappe
 
 from muhannad_custom.custom_fields import make_custom_fields
+from muhannad_custom.naming_rules import sync_document_naming_rules
 from muhannad_custom.permissions import ensure_roles, sync_custom_docperms
 
-MODULE = "Muhannad Custom"
+MODULE = "muhannad_custom"
 FIXTURES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 
 MODULE_TAGGED_FIXTURES = {
@@ -37,6 +38,7 @@ def apply_customisations():
     ensure_roles()
     make_custom_fields()
     sync_custom_docperms()
+    sync_document_naming_rules()
     retag_shipped_fixtures()
     frappe.clear_cache()
 
