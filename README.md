@@ -6,7 +6,7 @@ in ERPNext / Frappe / KSA Compliance core files.
 
 - **App name:** `muhannad_custom`
 - **Module:** `muhannad_custom`
-- **Version:** 1.1.1
+- **Version:** 1.1.2
 - **Built for:** Frappe 15.87.0 / ERPNext 15.85.1 / KSA Compliance 0.57.2
 - **License:** MIT
 
@@ -108,11 +108,6 @@ The following belong to other apps and are **intentionally not duplicated**:
 
 Other packages checked and intentionally not shipped:
 
-- **Server Scripts** — NOT included. The source site contained 3 malicious
-  Server Script records with command-execution / crypto-miner payloads. They
-  are a security incident, not a customisation, and are never shipped by this
-  app. `muhannad_custom.security` deletes those known records automatically on
-  install / migrate if they are present in a restored database.
 - No custom notifications, email alerts, reports, dashboards, number cards,
   web forms, workspaces, custom DocTypes or custom HTML blocks were site-owned.
 - No API keys, secrets, passwords or live database dumps are stored in this
@@ -136,14 +131,13 @@ bench --site <site> clear-cache
 
 On install / every migrate the app:
 
-1. removes the known malicious legacy Server Script records if present;
-2. creates the two custom roles if missing;
-3. creates/updates the 6 site custom fields (tagged `module = muhannad_custom`);
-4. adds missing `Custom DocPerm` rows;
-5. syncs the 3 Document Naming Rules without resetting counters;
-6. imports the workflow, print format, property setter, client script and
+1. creates the two custom roles if missing;
+2. creates/updates the 6 site custom fields (tagged `module = muhannad_custom`);
+3. adds missing `Custom DocPerm` rows;
+4. syncs the 3 Document Naming Rules without resetting counters;
+5. imports the workflow, print format, property setter, client script and
    translation fixtures;
-7. keeps `module = muhannad_custom` on the records it owns.
+6. keeps `module = muhannad_custom` on the records it owns.
 
 ## Uninstall
 

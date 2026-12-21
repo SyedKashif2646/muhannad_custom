@@ -10,7 +10,6 @@ import frappe
 from muhannad_custom.custom_fields import make_custom_fields
 from muhannad_custom.naming_rules import sync_document_naming_rules
 from muhannad_custom.permissions import ensure_roles, sync_custom_docperms
-from muhannad_custom.security import remove_malicious_server_scripts
 
 MODULE = "muhannad_custom"
 FIXTURES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
@@ -36,7 +35,6 @@ def apply_customisations():
     Frappe runs after_install before fixtures and after_migrate after fixtures.
     Custom fields must exist before workflow/property fixtures are imported.
     """
-    remove_malicious_server_scripts()
     ensure_roles()
     make_custom_fields()
     sync_custom_docperms()

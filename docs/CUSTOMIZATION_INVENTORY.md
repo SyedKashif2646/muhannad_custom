@@ -133,14 +133,6 @@ No custom or non-standard Report exists on the live site, so none is shipped.
 
 ## 11. Explicitly excluded from this app
 
-### Malicious server scripts (do not install)
-
-The source database contained 3 malicious Server Script records with
-command-execution and crypto-miner payloads. They are not customisations and
-their code is not present anywhere in this repository.
-`muhannad_custom.security.remove_malicious_server_scripts()` deletes those
-known records on install / migrate if a restored database still contains them.
-
 ### Other apps' customisations
 
 - 37 ZATCA/KSA Compliance custom fields on core DocTypes
